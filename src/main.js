@@ -349,7 +349,7 @@ export class FreeBiblesApp extends LitElement {
     this._langFilter = 'all'
     this._statusFilter = 'all'
     this._selectedVerseId = SAMPLE_VERSES[0].id
-    this._compareIds = ['alm1911', 'blivre']
+    this._compareIds = ['alm1911', 'blivre', 'bpm', 'poronbv']
     this._theme = 'system'
     this._copiedId = null
   }
@@ -524,10 +524,14 @@ export class FreeBiblesApp extends LitElement {
               </div>
               ${text
                 ? html`<blockquote class="verse-quote">“${text}”</blockquote>`
-                : html`<p class="verse-empty">
-                    Amostra ainda não importada para o catálogo local. Consulte a
-                    <a href=${item.sourceUrl} target="_blank" rel="noopener noreferrer">fonte primária ↗</a>.
-                  </p>`}
+                : item.ntOnly && selectedVerse.id === 'sl-23-1'
+                  ? html`<p class="verse-empty">
+                      Esta tradução contém apenas o Novo Testamento (27 livros).
+                    </p>`
+                  : html`<p class="verse-empty">
+                      Amostra ainda não importada para o catálogo local. Consulte a
+                      <a href=${item.sourceUrl} target="_blank" rel="noopener noreferrer">fonte primária ↗</a>.
+                    </p>`}
             </article>
           `
         })}
